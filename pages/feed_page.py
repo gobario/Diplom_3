@@ -30,15 +30,14 @@ class FeedPage(BasePage):
 
     @allure.step('Получить номера заказов в работе')
     def get_in_progress_order_numbers(self):
-        elements = self.driver.find_elements(*FeedPageLocators.IN_PROGRESS_ORDER_NUMBERS)
-        return [element.text for element in elements]
-    
+        return self.get_elements_text(FeedPageLocators.IN_PROGRESS_ORDER_NUMBERS)
+
     @allure.step('Получить номера заказов из ленты')
     def get_order_numbers(self):
         self.wait_for_element_visible(FeedPageLocators.ORDER_CARDS)
-        elements = self.driver.find_elements(*FeedPageLocators.ORDER_CARDS)
+        orders = self.get_elements_text(FeedPageLocators.ORDER_CARDS)
 
-        return [str(int(element.text.split('\n')[0].replace('#', ''))) for element in elements]
+        return [str(int(order.split('\n')[0].replace('#', ''))) for order in orders]
     
     @allure.step('Дождаться увеличения счётчика Выполнено за сегодня')
     def wait_for_today_counter_increases(self, before_counter):

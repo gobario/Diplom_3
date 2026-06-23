@@ -49,17 +49,9 @@ class MainPage(BasePage):
 
     @allure.step('Добавить первый ингредиент в заказ')
     def add_first_ingredient_to_order(self):
-        ingredient = self.wait_for_element_visible(MainPageLocators.FIRST_INGREDIENT)
-        basket = self.wait_for_element_visible(MainPageLocators.CONSTRUCTOR_BASKET)
-        self.driver.execute_script(
-            """
-            const dataTransfer = new DataTransfer();
-            arguments[0].dispatchEvent(new DragEvent('dragstart', {bubbles: true, dataTransfer}));
-            arguments[1].dispatchEvent(new DragEvent('drop', {bubbles: true, dataTransfer}));
-            arguments[0].dispatchEvent(new DragEvent('dragend', {bubbles: true, dataTransfer}));
-            """,
-            ingredient,
-            basket
+        self.drag_and_drop_by_js(
+            MainPageLocators.FIRST_INGREDIENT,
+            MainPageLocators.CONSTRUCTOR_BASKET
         )
 
     @allure.step('Кликнуть на кнопку Оформить заказ')

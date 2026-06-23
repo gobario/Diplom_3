@@ -53,3 +53,28 @@ class BasePage:
             return self.wait_for_element_invisible(locator)
         except TimeoutException:
             return False
+        
+    def find_elements(self, locator):
+        return self.driver.find_elements(*locator)
+
+    def get_elements_text(self, locator):
+        elements = self.find_elements(locator)
+        return [element.text for element in elements]
+    
+    def execute_script(self, script, *args):
+        return self.driver.execute_script(script, *args)
+
+    def drag_and_drop_by_js(self, source_locator, target_locator):
+        source = self.wait_for_element_visible(source_locator)
+        target = self.wait_for_element_visible(target_locator)
+
+        self.execute_script(
+            """
+            const dataTransfer = new DataTransfer();
+            arguments[0].dispatchEvent(new DragEvent('dragstart', {bubbles: true, dataTransfer}));
+            arguments[1].dispatchEvent(new DragEvent('drop', {bubbles: true, dataTransfer}));
+            arguments[0].dispatchEvent(new DragEvent('dragend', {bubbles: true, dataTransfer}));
+            """,
+            source,
+            target
+        )
